@@ -48,25 +48,31 @@ export function GameHost({ game, kb, onBack }: { game: GameDef; kb: Kb; onBack: 
         <span className="fk">⛶ 全屏</span>
       </div>
       <div className="parea">
-        <div className="gamebox">
-          <div className="gbtitle">
-            {game.icon} {game.name}
+        <div className="stage-row">
+          <div className="gamebox">
+            <div className="gbtitle">
+              {game.icon} {game.name}
+            </div>
+            <div className="gbbody">{Component ? <Component kb={kb} /> : <div ref={boxRef} />}</div>
           </div>
-          <div className="gbbody">{Component ? <Component kb={kb} /> : <div ref={boxRef} />}</div>
+
+          {!Component && (
+            <aside className="collected-box">
+              <div className="collected-h">🎁 本局收集 · {collected.length} 词</div>
+              {collected.length === 0 ? (
+                <div className="collected-empty">触发游戏里的“时刻”,短语会一张张出现在这里~</div>
+              ) : (
+                <div className="collected-cards">
+                  {collected.map((id) => {
+                    const e = kb.get(id)
+                    return e ? <WordCard key={id} entry={e} /> : null
+                  })}
+                </div>
+              )}
+            </aside>
+          )}
         </div>
       </div>
-
-      {!Component && collected.length > 0 && (
-        <div className="collected-box">
-          <div className="collected-h">🎁 本局收集 · {collected.length} 词</div>
-          <div className="collected-cards">
-            {collected.map((id) => {
-              const e = kb.get(id)
-              return e ? <WordCard key={id} entry={e} /> : null
-            })}
-          </div>
-        </div>
-      )}
 
       <p className="tagline">{game.tagline}</p>
     </div>
