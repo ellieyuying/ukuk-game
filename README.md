@@ -8,7 +8,7 @@
 embodies an English phrase; the phrase's facts always come from a frozen EVP/CEFR knowledge base —
 never from the model.
 
-<!-- 建议在这里放一张门户截图:screenshots/portal.png -->
+![ukuk 门户 · 点开横幅飘来的中奖弹窗里,是一张来自 EVP 的真实词卡](screenshots/portal.png)
 
 ---
 
