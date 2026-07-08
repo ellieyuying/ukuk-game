@@ -31,7 +31,10 @@ export interface LlmFrameResult {
 export async function callFrame(messages: ChatMessage[], signal?: AbortSignal): Promise<LlmFrameResult> {
   const res = await fetch('/api/chat', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: {
+      'Content-Type': 'application/json',
+      'x-site-pass': sessionStorage.getItem('ukuk_pass') ?? '',
+    },
     signal,
     body: JSON.stringify({
       model: MODEL,

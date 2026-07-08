@@ -17,13 +17,36 @@ import react from '@vitejs/plugin-react'
 function relayApi(env: Record<string, string>): Plugin {
   const KEY = env.RELAY_API_KEY
   const BASE = (env.RELAY_BASE_URL ?? 'https://api.chatanywhere.com.cn/v1').replace(/\/$/, '')
+  const SITE = env.SITE_PASSWORD // optional password gate (unset in dev = open)
   return {
     name: 'relay-api',
     configureServer(server) {
+      // cheap password check used by the gate screen
+      server.middlewares.use('/api/auth', (req, res) => {
+        res.setHeader('Content-Type', 'application/json')
+        if (req.method !== 'POST') {
+          res.statusCode = 405
+          res.end(JSON.stringify({ error: 'Method Not Allowed' }))
+          return
+        }
+        if (!SITE || req.headers['x-site-pass'] === SITE) {
+          res.end(JSON.stringify({ ok: true }))
+        } else {
+          res.statusCode = 401
+          res.end(JSON.stringify({ ok: false }))
+        }
+      })
+
       server.middlewares.use('/api/chat', async (req, res) => {
         if (req.method !== 'POST') {
           res.statusCode = 405
           res.end('Method Not Allowed')
+          return
+        }
+        if (SITE && req.headers['x-site-pass'] !== SITE) {
+          res.statusCode = 401
+          res.setHeader('Content-Type', 'application/json')
+          res.end(JSON.stringify({ error: 'unauthorized' }))
           return
         }
         if (!KEY) {

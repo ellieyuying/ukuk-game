@@ -43,6 +43,63 @@ a {
   margin: 40px;
 }
 
+/* password gate */
+.gate {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #2a4a8c, #1e5fa0 40%, #2a86b0);
+}
+.gate-box {
+  background: #fff;
+  border-radius: 14px;
+  padding: 28px 26px;
+  width: 300px;
+  max-width: 90%;
+  box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.5);
+  text-align: center;
+}
+.gate-logo {
+  font-weight: 900;
+  font-style: italic;
+  font-size: 30px;
+  background: linear-gradient(var(--orange), #ff4d00);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.gate-sub {
+  color: #8a8a8a;
+  font-size: 12px;
+  margin: 4px 0 16px;
+}
+.gate form {
+  display: flex;
+  gap: 8px;
+}
+.gate input {
+  flex: 1;
+  padding: 9px 11px;
+  border: 1px solid #d8d2c4;
+  border-radius: 8px;
+  font-size: 14px;
+}
+.gate button {
+  border: none;
+  background: var(--green);
+  color: #fff;
+  font-weight: 700;
+  border-radius: 8px;
+  padding: 9px 16px;
+  cursor: pointer;
+}
+.gate-err {
+  color: #e73838;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
 /* top bar */
 .topbar {
   display: flex;
