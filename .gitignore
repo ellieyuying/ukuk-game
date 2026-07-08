@@ -1,0 +1,19 @@
+# Third-party reference material — huge, each has its own .git, kept local only.
+# (The app ships app/public/kb.json; the KB source is EVP词汇资源.xlsx.)
+/GamED-AI-main/
+/cefr-lexical-sophistication/
+
+# Generated intermediate KB (the app uses app/public/kb.json)
+/scripts/out/
+
+# Office temp lock files
+~$*
+
+# Secrets (belt-and-suspenders; app/.gitignore also ignores app/.env)
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+Thumbs.db

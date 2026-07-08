@@ -1,0 +1,12 @@
+/* minimal reset — all app styling lives in App.css */
+:root {
+  color-scheme: light;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+body {
+  margin: 0;
+}
+#root {
+  min-height: 100vh;
+}
