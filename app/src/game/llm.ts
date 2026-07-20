@@ -47,12 +47,25 @@ export async function callFrame(messages: ChatMessage[], signal?: AbortSignal): 
     }),
   })
 
-  if (!res.ok) {
-    const text = await res.text().catch(() => '')
+  const text = await res.text()
+  let data: any
+  try {
+    data = JSON.parse(text)
+  } catch {
     throw new Error(`LLM request failed (${res.status}): ${text.slice(0, 300)}`)
   }
 
-  const data = await res.json()
+  // The relay reports quota/auth problems as an `error` object — sometimes with a
+  // non-2xx status, sometimes alongside 200. Surface its message either way, or a
+  // missing tool call downstream reads as a model failure when it is a billing one.
+  const upstreamError = data?.error?.message ?? data?.error
+  if (upstreamError) {
+    throw new Error(`LLM request failed (${res.status}): ${String(upstreamError).slice(0, 300)}`)
+  }
+  if (!res.ok) {
+    throw new Error(`LLM request failed (${res.status}): ${text.slice(0, 300)}`)
+  }
+
   const choice = data?.choices?.[0]?.message
   const call: ToolCall | undefined = choice?.tool_calls?.[0]
   if (!call) {
