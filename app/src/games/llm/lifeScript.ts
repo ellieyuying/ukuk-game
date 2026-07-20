@@ -10,6 +10,7 @@
 
 import type { Kb } from '../../game/kb'
 import { corePhrase, phraseAppears, isCleanPhrase } from '../phrase'
+import { parseToolArgs } from '../../game/parseToolArgs'
 
 export interface Stats {
   intel: number
@@ -208,7 +209,7 @@ export async function generateLife(kb: Kb, signal?: AbortSignal): Promise<LifeRe
 
     let raw: RawLife
     try {
-      raw = JSON.parse(call.function.arguments)
+      raw = parseToolArgs(call.function.arguments) as RawLife
     } catch {
       throw new Error('life: unparseable tool arguments')
     }

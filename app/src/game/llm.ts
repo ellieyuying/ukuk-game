@@ -3,6 +3,7 @@
 // emit_frame tool so each turn returns a structured frame.
 
 import { EMIT_FRAME_TOOL } from './frameTool'
+import { parseToolArgs } from './parseToolArgs'
 
 export const MODEL = 'claude-sonnet-5'
 
@@ -60,7 +61,7 @@ export async function callFrame(messages: ChatMessage[], signal?: AbortSignal): 
 
   let args: unknown
   try {
-    args = JSON.parse(call.function.arguments)
+    args = parseToolArgs(call.function.arguments)
   } catch {
     throw new Error(`LLM returned unparseable tool arguments: ${call.function.arguments.slice(0, 200)}`)
   }
