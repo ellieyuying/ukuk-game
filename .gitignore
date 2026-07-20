@@ -6,9 +6,6 @@
 # Generated intermediate KB (the app uses app/public/kb.json)
 /scripts/out/
 
-# Local-only docs (kept on disk, not published)
-/docs/
-
 # Office temp lock files
 ~$*
 
